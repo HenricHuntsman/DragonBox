@@ -567,7 +567,7 @@ extern "C" DECLEXPORT(int) TrustedMain(int argc, char **argv, char ** /*envp*/)
         uint32_t const uNativeArch = RTSystemGetNativeArch();
         if (uNativeArch != RT_ARCH_VAL && uNativeArch != 0)
         {
-            QString strMsg = QApplication::tr("This VirtualBox application was built for a different CPU architecture (<b>%1</b>) than the host (<b>%2</b>). Please reinstall.")
+            QString strMsg = QApplication::tr("This DragonBox application was built for a different CPU architecture (<b>%1</b>) than the host (<b>%2</b>). Please reinstall.")
                                               .arg(RTArchValToString(RT_ARCH_VAL))
                                               .arg(RTArchValToString(uNativeArch));
             QMessageBox::critical(0, QApplication::tr("Mismatching CPU Architecture"),
@@ -759,7 +759,7 @@ int main(int argc, char **argv, char **envp)
 # endif
 
         /* Prepare the error-message: */
-        QString strTitle = QApplication::tr("VirtualBox - Runtime Error");
+        QString strTitle = QApplication::tr("DragonBox - Runtime Error");
         QString strText = "<html>";
         switch (rc)
         {
@@ -915,7 +915,7 @@ extern "C" DECLEXPORT(void) TrustedError(const char *pszWhere, SUPINITOP enmWhat
     strText += "</html>";
 
     /* Create and show the error message-box: */
-    QMessageBox::critical(0, QApplication::tr("VirtualBox - Error In %1").arg(pszWhere), strText);
+    QMessageBox::critical(0, QApplication::tr("DragonBox - Error In %1").arg(pszWhere), strText);
 
     qFatal("%s", strText.toUtf8().constData());
 }

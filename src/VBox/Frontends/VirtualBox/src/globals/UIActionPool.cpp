@@ -456,7 +456,7 @@ protected:
     virtual void retranslateUi() RT_OVERRIDE
     {
 #ifdef VBOX_WS_MAC
-        setName(QApplication::translate("UIActionPool", "&VirtualBox"));
+        setName(QApplication::translate("UIActionPool", "&DragonBox"));
 #else
         setName(QApplication::translate("UIActionPool", "&File"));
 #endif
@@ -1092,7 +1092,7 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "&About VirtualBox..."));
+        setName(QApplication::translate("UIActionPool", "&About DragonBox..."));
         setStatusTip(QApplication::translate("UIActionPool", "Display a window with product information"));
     }
 };
