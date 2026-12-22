@@ -1,61 +1,36 @@
-# Oracle VirtualBox
+# DragonBox Alpha001
 
-VirtualBox is a general-purpose full virtualization software for x86_64
-hardware (with version 7.1 additionally for macOS/Arm), targeted at laptop,
-desktop, server and embedded use.
+DragonBox is an independently maintained desktop virtualisation project based on
+[VirtualBox](https://github.com/VirtualBox/virtualbox) at `9bdaee977652`.
+The first build targets Fedora 45 on x86_64. This is an experimental source
+tree. Existing binary names, driver names and interfaces remain in place.
 
-It features a very user friendly graphical user interface and is available for
-many popular operating systems (Linux, Windows, macOS and Solaris). Flexible
-networking setup and interactive performance are the strong points.
+## Build on Fedora
 
-Anyone with the need to run multiple operating systems simultaneously with some
-basic knowledge about PCs and operating system installation can use it to
-reduce effort with a large number of tasks including software testing.
+Use a fresh checkout to keep existing builds and artwork intact.
 
-## Getting started
+```bash
+git clone --recurse-submodules https://github.com/HenricHuntsman/DragonBox.git
+cd DragonBox
+bash build-alpha001.sh
+```
 
-VirtualBox is a complex product with multiple dependencies, some of them
-specific to the operating system on which you want to run it.
+The [Fedora workflow](.github/workflows/dragonbox-fedora.yml) lists the build
+dependencies. For an existing clone, run `git submodule sync --recursive` and
+`git submodule update --init --recursive` after updating the main branch.
+The [kBuild repository](https://github.com/HenricHuntsman/kBuild) supplies the
+pinned tools. The build uses one job and skips makeself packaging.
 
-The basics for building VirtualBox are described on the [build
-instructions](https://www.virtualbox.org/wiki/Build_instructions) page.
+Each run writes a new `alpha001-log.*/build.log`. Check `configure.log` for
+dependency failures. A successful build checks for VBoxManage and VirtualBox
+in `out/linux.amd64/release/bin/`. It does not install drivers or start a VM.
 
-## Documentation
+## Project resources
 
-The [VirtualBox User
-Guide](https://docs.oracle.com/en/virtualization/virtualbox/index.html)
-contains all information relevant for users, including the product features and
-their configuration.
-
-For developers it is recommended to start with the [technical
-documentation](https://www.virtualbox.org/wiki/Technical_documentation) which
-contains links to a broad collection of pages related to development, covering
-many aspects of the project and its features.
-
-## Examples
-
-Tutorials on how to install and use Oracle VirtualBox are available at
-[Learn to Install Oracle VirtualBox and Run Virtual Machines](https://blogs.oracle.com/linux/post/learn-to-install-oracle-virtualbox-and-run-virtual-machines)
-and [Use Oracle VirtualBox on Oracle Linux](https://docs.oracle.com/en/learn/ol-vbox/index.html).
-
-## Help
-
-Oracle customers with a support contract covering Oracle VirtualBox should
-reach out to [Oracle Support](https://www.oracle.com/support/).
-
-Everyone can use the [VirtualBox Forums](https://forums.virtualbox.org/)
-for questions about the product or discussing its functionality. Open an [issue](https://github.com/VirtualBox/virtualbox/issues)
-for bug reports or request for enhancements. Report a security vulnerability
-according to the [Reporting Vulnerabilities Guide](https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html).
-
-## Contributing
-
-This project welcomes contributions from the community. Before submitting a
-pull request, please [review our contribution guide](./CONTRIBUTING.md)
-
-## Security
-
-Please consult the [security guide](./SECURITY.md) for our responsible security vulnerability disclosure process.
+Report DragonBox problems in [Issues](https://github.com/HenricHuntsman/DragonBox/issues).
+Remove private information from logs before sharing. The
+[upstream manual](https://www.virtualbox.org/manual/) describes the original
+software. Upstream support does not cover this independent project.
 
 ## License
 

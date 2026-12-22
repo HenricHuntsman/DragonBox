@@ -1,0 +1,25 @@
+name: DragonBox Alpha001 Fedora
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/dragonbox-fedora.yml", "build-alpha001.sh"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Configure and build in Fedora 45
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src docker.io/library/fedora:45 bash -ec '
+            dnf install -y git-core gcc gcc-c++ make binutils glibc-devel kernel-headers perl-core python3-devel python3-packaging nasm yasm acpica-tools pkgconf-pkg-config bison flex which file patch diffutils tar gzip bzip2 xz findutils libcap-devel libXcursor-devel libX11-devel libXmu-devel libXext-devel libXrandr-devel libXinerama-devel alsa-lib-devel pulseaudio-libs-devel openssl-devel libcurl-devel libxml2-devel libxslt-devel libjpeg-turbo-devel libpng-devel zlib-devel xz-devel mesa-libGL-devel qt6-qtbase-devel qt6-qttools-devel qt6-qtsvg-devel SDL2-devel SDL2_ttf-devel mesa-libGLU-devel device-mapper-devel libslirp-devel libvncserver-devel libtpms-devel pam-devel libssh-devel libzstd-devel
+            git config --global --add safe.directory /src
+            git config --global --add safe.directory /src/kBuild
+            bash build-alpha001.sh
+          '
