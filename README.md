@@ -12,8 +12,15 @@ Use a fresh checkout to keep existing builds and artwork intact.
 ```bash
 git clone --recurse-submodules https://github.com/HenricHuntsman/DragonBox.git
 cd DragonBox
-bash build-alpha001.sh
+bash fedora-alpha001.sh
 ```
+
+The launcher checks for a local kBuild mirror in `~/DragonHub/Backups/DragonBox/kbuild.git`.
+It can resize the original DragonBox logo from `~/Downloads/alpha011.png` with
+Python Pillow. The optional `--publish-logo` flag commits only the selected
+artwork and attempts a fast-forward push to this project's main branch
+before compiling. Use it only from a fresh checkout with the intended artwork.
+Run `bash build-alpha001.sh` for subsequent builds without preparing artwork.
 
 The [Fedora workflow](.github/workflows/dragonbox-fedora.yml) lists the build
 dependencies. For an existing clone, run `git submodule sync --recursive` and
