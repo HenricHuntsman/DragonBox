@@ -1,0 +1,110 @@
+diff --git a/src/VBox/Frontends/VirtualBox/src/VBoxAboutDlg.cpp b/src/VBox/Frontends/VirtualBox/src/VBoxAboutDlg.cpp
+index 1ee77c4..72d82b7 100644
+--- a/src/VBox/Frontends/VirtualBox/src/VBoxAboutDlg.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/VBoxAboutDlg.cpp
+@@ -103,11 +103,11 @@ void VBoxAboutDlg::paintEvent(QPaintEvent *)
+ 
+ void VBoxAboutDlg::sltRetranslateUI()
+ {
+-    setWindowTitle(tr("VirtualBox - About"));
++    setWindowTitle(tr("DragonBox - About"));
+ 
+     if (m_pLabel)
+     {
+-        const QString strAboutText = tr("VirtualBox Graphical User Interface");
++        const QString strAboutText = tr("DragonBox Graphical User Interface");
+ #ifdef VBOX_BLEEDING_EDGE
+         const QString strVersionText = "EXPERIMENTAL build %1 - " + QString(VBOX_BLEEDING_EDGE);
+ #else
+diff --git a/src/VBox/Frontends/VirtualBox/src/globals/UIActionPool.cpp b/src/VBox/Frontends/VirtualBox/src/globals/UIActionPool.cpp
+index 229b79a..348dd6d 100644
+--- a/src/VBox/Frontends/VirtualBox/src/globals/UIActionPool.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/globals/UIActionPool.cpp
+@@ -456,7 +456,7 @@ protected:
+     virtual void retranslateUi() RT_OVERRIDE
+     {
+ #ifdef VBOX_WS_MAC
+-        setName(QApplication::translate("UIActionPool", "&VirtualBox"));
++        setName(QApplication::translate("UIActionPool", "&DragonBox"));
+ #else
+         setName(QApplication::translate("UIActionPool", "&File"));
+ #endif
+@@ -1092,7 +1092,7 @@ protected:
+     /** Handles translation event. */
+     virtual void retranslateUi() RT_OVERRIDE
+     {
+-        setName(QApplication::translate("UIActionPool", "&About VirtualBox..."));
++        setName(QApplication::translate("UIActionPool", "&About DragonBox..."));
+         setStatusTip(QApplication::translate("UIActionPool", "Display a window with product information"));
+     }
+ };
+diff --git a/src/VBox/Frontends/VirtualBox/src/globals/UIMessageCenter.cpp b/src/VBox/Frontends/VirtualBox/src/globals/UIMessageCenter.cpp
+index ee3c2a1..02429a4 100644
+--- a/src/VBox/Frontends/VirtualBox/src/globals/UIMessageCenter.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/globals/UIMessageCenter.cpp
+@@ -141,10 +141,10 @@ void UIMessageCenter::prepare()
+      * Please make sure they corresponds to the strings coming from Main one-by-one symbol! */
+     tr("Could not load the Host USB Proxy Service (VERR_FILE_NOT_FOUND). "
+        "The service might not be installed on the host computer");
+-    tr("VirtualBox is not currently allowed to access USB devices.  "
++    tr("DragonBox is not currently allowed to access USB devices.  "
+        "You can change this by adding your user to the 'vboxusers' group.  "
+        "Please see the user guide for a more detailed explanation");
+-    tr("VirtualBox is not currently allowed to access USB devices.  "
++    tr("DragonBox is not currently allowed to access USB devices.  "
+        "You can change this by allowing your user to access the 'usbfs' folder and files.  "
+        "Please see the user guide for a more detailed explanation");
+     tr("The USB Proxy Service has not yet been ported to this host");
+diff --git a/src/VBox/Frontends/VirtualBox/src/main.cpp b/src/VBox/Frontends/VirtualBox/src/main.cpp
+index c378763..8aa621f 100644
+--- a/src/VBox/Frontends/VirtualBox/src/main.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/main.cpp
+@@ -567,7 +567,7 @@ extern "C" DECLEXPORT(int) TrustedMain(int argc, char **argv, char ** /*envp*/)
+         uint32_t const uNativeArch = RTSystemGetNativeArch();
+         if (uNativeArch != RT_ARCH_VAL && uNativeArch != 0)
+         {
+-            QString strMsg = QApplication::tr("This VirtualBox application was built for a different CPU architecture (<b>%1</b>) than the host (<b>%2</b>). Please reinstall.")
++            QString strMsg = QApplication::tr("This DragonBox application was built for a different CPU architecture (<b>%1</b>) than the host (<b>%2</b>). Please reinstall.")
+                                               .arg(RTArchValToString(RT_ARCH_VAL))
+                                               .arg(RTArchValToString(uNativeArch));
+             QMessageBox::critical(0, QApplication::tr("Mismatching CPU Architecture"),
+@@ -759,7 +759,7 @@ int main(int argc, char **argv, char **envp)
+ # endif
+ 
+         /* Prepare the error-message: */
+-        QString strTitle = QApplication::tr("VirtualBox - Runtime Error");
++        QString strTitle = QApplication::tr("DragonBox - Runtime Error");
+         QString strText = "<html>";
+         switch (rc)
+         {
+@@ -915,7 +915,7 @@ extern "C" DECLEXPORT(void) TrustedError(const char *pszWhere, SUPINITOP enmWhat
+     strText += "</html>";
+ 
+     /* Create and show the error message-box: */
+-    QMessageBox::critical(0, QApplication::tr("VirtualBox - Error In %1").arg(pszWhere), strText);
++    QMessageBox::critical(0, QApplication::tr("DragonBox - Error In %1").arg(pszWhere), strText);
+ 
+     qFatal("%s", strText.toUtf8().constData());
+ }
+diff --git a/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp b/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp
+index 83748be..e1d3f4d 100644
+--- a/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp
++++ b/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp
+@@ -616,7 +616,7 @@ void UIWizardNewVMNameOSTypePage::updateInfoLabel()
+     if (m_pNameAndSystemEditor->ISOImagePath().isEmpty())
+         strMessage = UIWizardNewVM::tr("No ISO image is selected, the guest OS will need to be installed manually.");
+     else if (pWizard->detectedOSTypeId().isEmpty())
+-        strMessage = UIWizardNewVM::tr("VirtualBox can't install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.");
++        strMessage = UIWizardNewVM::tr("DragonBox can't install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.");
+     else if (!pWizard->detectedOSTypeId().isEmpty())
+     {
+         QString strType = gpGlobalSession->guestOSTypeManager().getDescription(pWizard->detectedOSTypeId());
+@@ -632,7 +632,7 @@ void UIWizardNewVMNameOSTypePage::updateInfoLabel()
+         else
+             strMessage = UIWizardNewVM::tr("Detected OS type: %1. %2")
+                                            .arg(strType)
+-                                           .arg(UIWizardNewVM::tr("VirtualBox will install the OS using an unattended installation when the VM is created. "
++                                           .arg(UIWizardNewVM::tr("DragonBox will install the OS using an unattended installation when the VM is created. "
+                                                                   "Supply the required information in the following steps."));
+     }
+ 
